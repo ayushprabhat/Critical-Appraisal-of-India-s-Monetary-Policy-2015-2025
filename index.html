@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>India's Monetary Policy 2015–2025 | Critical Appraisal</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root {
+    --ink: #1a1814;
+    --ink-mid: #4a4540;
+    --ink-light: #8a8480;
+    --paper: #f9f6f0;
+    --paper-warm: #f0ebe0;
+    --accent: #c8391a;
+    --accent-light: #e8c4bb;
+    --gold: #b8860b;
+    --blue: #1a3a5c;
+    --green-dark: #1a4a2a;
+    --border: rgba(26,24,20,0.12);
+    --font-display: 'DM Serif Display', Georgia, serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+
+  /* ─── HERO ─── */
+  .hero {
+    background: var(--ink);
+    color: #fff;
+    padding: 80px 40px 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; right: 0; bottom: 0;
+    width: 40%;
+    background: repeating-linear-gradient(
+      45deg, rgba(255,255,255,0.02) 0, rgba(255,255,255,0.02) 1px,
+      transparent 0, transparent 50%
+    );
+    background-size: 24px 24px;
+  }
+  .hero h1 {
+    font-family: var(--font-display); font-size: clamp(32px, 5vw, 56px);
+    line-height: 1.12; max-width: 680px;
+    margin-bottom: 24px; font-weight: 400;
+  }
+  .hero h1 em { font-style: italic; color: var(--accent-light); }
+  .hero-meta {
+    display: flex; gap: 40px; margin-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    padding-top: 24px;
+  }
+  .hero-meta-item { }
+  .hero-meta-item .label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 4px; }
+  .hero-meta-item .value { font-size: 14px; color: rgba(255,255,255,0.85); }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 72px 40px; border-bottom: 1px solid var(--border); }
+  section:last-child { border-bottom: none; }
+  .section-header { margin-bottom: 48px; }
+  .section-number {
+    font-family: var(--font-mono); font-size: 11px; color: var(--accent);
+    letter-spacing: 0.1em; margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: var(--font-display); font-size: clamp(24px, 3vw, 36px);
+    font-weight: 400; line-height: 1.2;
+  }
+  .section-subtitle {
+    margin-top: 10px; font-size: 15px; color: var(--ink-mid); max-width: 600px;
+  }
+  .section-subtitle-note {
+    margin-top: 6px; font-size: 13px; color: var(--ink-light); max-width: 680px; font-style: italic;
+  }
+
+  /* ─── TIMELINE TABLE ─── */
+  .table-wrap { overflow-x: auto; border-radius: 4px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  thead { background: var(--ink); color: #fff; }
+  thead th {
+    padding: 14px 16px; text-align: left;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  tbody tr { border-bottom: 1px solid var(--border); transition: background 0.15s; }
+  tbody tr:hover { background: var(--paper-warm); }
+  tbody tr:last-child { border-bottom: none; }
+  td { padding: 12px 16px; vertical-align: middle; }
+  td:first-child { font-family: var(--font-mono); font-size: 12px; white-space: nowrap; color: var(--ink-mid); }
+  .badge {
+    display: inline-block; padding: 3px 10px; border-radius: 2px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+  }
+  .badge-cut { background: #d4edda; color: #1a5c2a; }
+  .badge-hike { background: #fde8e8; color: #8a1a1a; }
+  .badge-pause { background: #e8eaf0; color: #3a4060; }
+  .rate-after { font-weight: 600; font-family: var(--font-mono); font-size: 13px; }
+  .change-val { font-family: var(--font-mono); font-size: 12px; }
+  .change-neg { color: #1a5c2a; }
+  .change-pos { color: #8a1a1a; }
+  .change-zero { color: var(--ink-light); }
+
+  /* ─── CHARTS ─── */
+  .chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  @media (max-width: 768px) { .chart-grid { grid-template-columns: 1fr; } }
+  .chart-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 4px;
+    padding: 24px;
+  }
+  .chart-card.full { grid-column: 1 / -1; }
+  .chart-title { font-size: 13px; font-weight: 600; color: var(--ink-mid); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .chart-subtitle { font-size: 12px; color: var(--ink-light); margin-bottom: 20px; }
+  .chart-canvas-wrap { position: relative; height: 260px; }
+
+  /* ─── MPC CARDS ─── */
+  .mpc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media (max-width: 820px) { .mpc-grid { grid-template-columns: 1fr; } }
+  .mpc-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 4px;
+    overflow: hidden; transition: box-shadow 0.2s;
+  }
+  .mpc-card:hover { box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+  .mpc-card-header {
+    padding: 18px 20px 14px;
+    border-bottom: 2px solid var(--border);
+    display: flex; justify-content: space-between; align-items: flex-start;
+  }
+  .mpc-date { font-family: var(--font-mono); font-size: 12px; color: var(--ink-light); }
+  .mpc-rate-delta { font-family: var(--font-display); font-size: 22px; }
+  .mpc-body { padding: 18px 20px; }
+  .mpc-label { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 6px; margin-top: 14px; }
+  .mpc-label:first-child { margin-top: 0; }
+  .mpc-quote {
+    font-family: var(--font-display); font-size: 14px; font-style: italic;
+    color: var(--ink-mid); line-height: 1.5;
+    border-left: 2px solid var(--accent); padding-left: 12px;
+  }
+  .mpc-concern { font-size: 13px; color: var(--ink); }
+  .mpc-interpretation { font-size: 13px; color: var(--ink-mid); line-height: 1.6; }
+  .interp-cite {
+    display: inline-block; margin-left: 6px;
+    font-size: 10px; font-family: var(--font-mono);
+    color: var(--accent); text-decoration: none;
+    border-bottom: 1px solid var(--accent-light, #e8c4bb);
+    letter-spacing: 0.02em; padding-bottom: 1px;
+    cursor: pointer; transition: color 0.15s, border-color 0.15s;
+  }
+  .interp-cite:hover { color: #8a1a1a; border-bottom-color: #8a1a1a; }
+  .covid-tag {
+    display: inline-block; background: #fde8e8; color: #8a1a1a;
+    font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 2px 7px; border-radius: 2px; margin-left: 8px; vertical-align: middle;
+  }
+
+  /* ─── COVID SECTION ─── */
+  .covid-banner {
+    background: var(--ink); color: #fff;
+    border-radius: 4px; padding: 36px 40px; margin-bottom: 40px;
+  }
+  .covid-banner h3 { font-family: var(--font-display); font-size: 24px; font-weight: 400; margin-bottom: 12px; }
+  .covid-banner p { color: rgba(255,255,255,0.75); font-size: 14px; line-height: 1.7; max-width: 680px; }
+  .covid-stats { display: flex; gap: 40px; margin-top: 28px; flex-wrap: wrap; }
+  .covid-stat .num { font-family: var(--font-display); font-size: 36px; color: var(--accent-light); }
+  .covid-stat .desc { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+  .analysis-block { background: #fff; border: 1px solid var(--border); border-radius: 4px; padding: 28px; margin-bottom: 20px; }
+  .analysis-block h4 { font-family: var(--font-display); font-size: 18px; font-weight: 400; margin-bottom: 10px; }
+  .analysis-block p { font-size: 14px; color: var(--ink-mid); line-height: 1.7; }
+
+  /* ─── REQUIRED TABLE ─── */
+  .req-table table { font-size: 13px; }
+  .req-table td { vertical-align: top; padding: 14px 16px; line-height: 1.55; }
+  .req-table td:nth-child(3) { font-size: 12px; color: var(--ink-mid); }
+  .req-table .q-cell { font-family: var(--font-display); font-style: italic; font-size: 12px; line-height: 1.5; color: var(--ink-mid); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--ink); color: rgba(255,255,255,0.5);
+    padding: 40px;
+    font-size: 12px; line-height: 1.7;
+  }
+  footer a { color: rgba(255,255,255,0.7); }
+  .footer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  @media (max-width: 600px) { .footer-grid { grid-template-columns: 1fr; } nav { padding: 0 16px; } .nav-links { gap: 14px; } section, .hero { padding-left: 20px; padding-right: 20px; } }
+
+  .divider { height: 1px; background: var(--border); margin: 32px 0; }
+  /* ─── PHASE CARDS ─── */
+  .phase-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+  .phase-card { background: #fff; border: 1px solid var(--border); border-radius: 4px; padding: 16px; }
+  .phase-bar { height: 4px; border-radius: 2px; margin-bottom: 12px; }
+  .phase-name { font-family: var(--font-display); font-size: 15px; font-weight: 400; margin-bottom: 4px; line-height: 1.3; }
+  .phase-period { font-size: 12px; color: var(--ink-light); font-family: var(--font-mono); margin-bottom: 8px; }
+  .phase-desc { font-size: 13px; color: var(--ink-mid); line-height: 1.55; }
+  .highlight-box {
+    background: var(--paper-warm); border-left: 3px solid var(--gold);
+    padding: 16px 20px; border-radius: 0 4px 4px 0;
+    font-size: 14px; color: var(--ink-mid); margin: 24px 0;
+  }
+  /* ── REFERENCES ── */
+  .refs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  @media (max-width: 800px) { .refs-grid { grid-template-columns: 1fr; } }
+  .refs-col {}
+  .refs-group-title { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); font-family: var(--font-mono); margin-bottom: 14px; }
+  .refs-list { list-style: decimal; padding-left: 18px; display: flex; flex-direction: column; gap: 12px; }
+  .refs-list li { font-size: 13px; color: var(--ink-mid); line-height: 1.6; }
+  .refs-list li em { color: var(--ink); }
+  .ref-link { font-family: var(--font-mono); font-size: 10px; color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-light, #e8c4bb); }
+  .ref-link:hover { color: var(--ink); }
+</style>
+</head>
+<body>
+
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Critical Appraisal of <em>India's Monetary Policy</em> 2015–2025</h1>
+  <div class="hero-meta">
+    <div class="hero-meta-item"><div class="label">Objective</div><div class="value">Analyse MPC decisions vis-à-vis macroeconomic conditions</div></div>
+    <div class="hero-meta-item"><div class="label">Focus Period</div><div class="value">2015–2025, with special attention to COVID-19 (2020–2022)</div></div>
+  </div>
+</div>
+
+<!-- ── SECTION 1: TIMELINE ── -->
+<section id="timeline">
+  <div class="section-header">
+    <div class="section-number">Task 01</div>
+    <h2 class="section-title">Repo Rate Timeline, 2015–2025</h2>
+    <p class="section-subtitle">Each row represents a policy decision by the MPC. Green = easing, red = tightening, grey = pause.</p>
+    <p class="section-subtitle-note">Select months are displayed for clarity; periods where the repo rate remained unchanged are omitted to improve visual readability, except during the COVID-19 phase where a more granular timeline is shown.</p>
+  </div>
+
+  <div class="chart-card full" style="margin-bottom: 36px;">
+    <div class="chart-title">Policy Repo Rate Trajectory</div>
+    <div class="chart-subtitle">January 2015 – February 2026 · Key events annotated</div>
+    <div class="chart-canvas-wrap" style="height: 300px;">
+      <canvas id="repoChart"></canvas>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Decision</th>
+          <th>Rate Before</th>
+          <th>Rate After</th>
+          <th>Change</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Jan 2015</td><td><span class="badge badge-cut">Easing</span></td><td>8.00%</td><td class="rate-after">7.75%</td><td class="change-val change-neg">–25 bps</td></tr>
+        <tr><td>Mar 2015</td><td><span class="badge badge-cut">Easing</span></td><td>7.75%</td><td class="rate-after">7.50%</td><td class="change-val change-neg">–25 bps</td></tr>
+        <tr><td>Jun 2015</td><td><span class="badge badge-cut">Easing</span></td><td>7.50%</td><td class="rate-after">7.25%</td><td class="change-val change-neg">–25 bps</td></tr>
+        <tr><td>Sep 2015</td><td><span class="badge badge-cut">Easing</span></td><td>7.25%</td><td class="rate-after">6.75%</td><td class="change-val change-neg">–50 bps</td></tr>
+        <tr><td>Apr 2016</td><td><span class="badge badge-cut">Easing</span></td><td>6.75%</td><td class="rate-after">6.50%</td><td class="change-val change-neg">–25 bps</td></tr>
+        <tr><td>Oct 2016</td><td><span class="badge badge-cut">Easing</span></td><td>6.50%</td><td class="rate-after">6.25%</td><td class="change-val change-neg">–25 bps</td></tr>
+        <tr><td>Aug 2017</td><td><span class="badge badge-cut">Easing</span></td><td>6.25%</td><td class="rate-after">6.00%</td><td class="change-val change-neg">–25 bps</td></tr>
+        <tr><td>Feb 2018</td><td><span class="badge badge-pause">Pause</span></td><td>6.00%</td><td class="rate-after">6.00%</td><td class="change-val change-zero">0 bps</td></tr>
+        <tr><td>Jun 2018</td><td><span class="badge badge-hike">Tightening</span></td><td>6.00%</td><td class="rate-after">6.25%</td><td class="change-val change-pos">+25 bps</td></tr>
+        <tr><td>Aug 2018</td><td><span class="badge badge-hike">Tightening</span></td><td>6.25%</td><td class="rate-after">6.50%</td><td class="change-val change-pos">+25 bps</td></tr>
+        <tr><td>Feb 2019</td><td><span class="badge badge-cut">Easing</span></td><td>6.50%</td><td class="rate-after">6.25%</td><td class="change-val change-neg">–25 bps</td></tr>
+        <tr><td>Apr 2019</td><td><span class="badge badge-cut">Easing</span></td><td>6.25%</td><td class="rate-after">6.00%</td><td class="change-val change-neg">–25 bps</td></tr>
+        <tr><td>Jun 2019</td><td><span class="badge badge-cut">Easing</span></td><td>6.00%</td><td class="rate-after">5.75%</td><td class="change-val change-neg">–25 bps</td></tr>
+        <tr><td>Aug 2019</td><td><span class="badge badge-cut">Easing</span></td><td>5.75%</td><td class="rate-after">5.40%</td><td class="change-val change-neg">–35 bps</td></tr>
+        <tr><td>Oct 2019</td><td><span class="badge badge-cut">Easing</span></td><td>5.40%</td><td class="rate-after">5.15%</td><td class="change-val change-neg">–25 bps</td></tr>
+        <tr><td>Feb 2020</td><td><span class="badge badge-pause">Pause</span></td><td>5.15%</td><td class="rate-after">5.15%</td><td class="change-val change-zero">0 bps</td></tr>
+        <tr><td>Mar 2020</td><td><span class="badge badge-cut">Easing</span></td><td>5.15%</td><td class="rate-after">4.40%</td><td class="change-val change-neg">–75 bps</td></tr>
+        <tr><td>May 2020</td><td><span class="badge badge-cut">Easing</span></td><td>4.40%</td><td class="rate-after">4.00%</td><td class="change-val change-neg">–40 bps</td></tr>
+        <tr><td>Aug 2020</td><td><span class="badge badge-pause">Pause</span></td><td>4.00%</td><td class="rate-after">4.00%</td><td class="change-val change-zero">0 bps</td></tr>
+        <tr><td>Oct 2020</td><td><span class="badge badge-pause">Pause</span></td><td>4.00%</td><td class="rate-after">4.00%</td><td class="change-val change-zero">0 bps</td></tr>
+        <tr><td>Dec 2020</td><td><span class="badge badge-pause">Pause</span></td><td>4.00%</td><td class="rate-after">4.00%</td><td class="change-val change-zero">0 bps</td></tr>
+        <tr><td>Feb 2021</td><td><span class="badge badge-pause">Pause</span></td><td>4.00%</td><td class="rate-after">4.00%</td><td class="change-val change-zero">0 bps</td></tr>
+        <tr><td>Apr 2021</td><td><span class="badge badge-pause">Pause</span></td><td>4.00%</td><td class="rate-after">4.00%</td><td class="change-val change-zero">0 bps</td></tr>
+        <tr><td>Jun 2021</td><td><span class="badge badge-pause">Pause</span></td><td>4.00%</td><td class="rate-after">4.00%</td><td class="change-val change-zero">0 bps</td></tr>
+        <tr><td>Aug 2021</td><td><span class="badge badge-pause">Pause</span></td><td>4.00%</td><td class="rate-after">4.00%</td><td class="change-val change-zero">0 bps</td></tr>
+        <tr><td>Oct 2021</td><td><span class="badge badge-pause">Pause</span></td><td>4.00%</td><td class="rate-after">4.00%</td><td class="change-val change-zero">0 bps</td></tr>
+        <tr><td>Feb 2022</td><td><span class="badge badge-pause">Pause</span></td><td>4.00%</td><td class="rate-after">4.00%</td><td class="change-val change-zero">0 bps</td></tr>
+        <tr><td>May 2022</td><td><span class="badge badge-hike">Tightening</span></td><td>4.00%</td><td class="rate-after">4.40%</td><td class="change-val change-pos">+40 bps</td></tr>
+        <tr><td>Jun 2022</td><td><span class="badge badge-hike">Tightening</span></td><td>4.40%</td><td class="rate-after">4.90%</td><td class="change-val change-pos">+50 bps</td></tr>
+        <tr><td>Aug 2022</td><td><span class="badge badge-hike">Tightening</span></td><td>4.90%</td><td class="rate-after">5.40%</td><td class="change-val change-pos">+50 bps</td></tr>
+        <tr><td>Sep 2022</td><td><span class="badge badge-hike">Tightening</span></td><td>5.40%</td><td class="rate-after">5.90%</td><td class="change-val change-pos">+50 bps</td></tr>
+        <tr><td>Dec 2022</td><td><span class="badge badge-hike">Tightening</span></td><td>5.90%</td><td class="rate-after">6.25%</td><td class="change-val change-pos">+35 bps</td></tr>
+        <tr><td>Feb 2023</td><td><span class="badge badge-hike">Tightening</span></td><td>6.25%</td><td class="rate-after">6.50%</td><td class="change-val change-pos">+25 bps</td></tr>
+        <tr><td>Apr 2023</td><td><span class="badge badge-pause">Pause</span></td><td>6.50%</td><td class="rate-after">6.50%</td><td class="change-val change-zero">0 bps</td></tr>
+        <tr><td>Jun 2023</td><td><span class="badge badge-pause">Pause</span></td><td>6.50%</td><td class="rate-after">6.50%</td><td class="change-val change-zero">0 bps</td></tr>
+        <tr><td>Aug 2023</td><td><span class="badge badge-pause">Pause</span></td><td>6.50%</td><td class="rate-after">6.50%</td><td class="change-val change-zero">0 bps</td></tr>
+        <tr><td>Oct 2023</td><td><span class="badge badge-pause">Pause</span></td><td>6.50%</td><td class="rate-after">6.50%</td><td class="change-val change-zero">0 bps</td></tr>
+        <tr><td>Dec 2023</td><td><span class="badge badge-pause">Pause</span></td><td>6.50%</td><td class="rate-after">6.50%</td><td class="change-val change-zero">0 bps</td></tr>
+        <tr><td>Feb 2024</td><td><span class="badge badge-pause">Pause</span></td><td>6.50%</td><td class="rate-after">6.50%</td><td class="change-val change-zero">0 bps</td></tr>
+        <tr><td>Apr 2024</td><td><span class="badge badge-pause">Pause</span></td><td>6.50%</td><td class="rate-after">6.50%</td><td class="change-val change-zero">0 bps</td></tr>
+        <tr><td>Jun 2024</td><td><span class="badge badge-pause">Pause</span></td><td>6.50%</td><td class="rate-after">6.50%</td><td class="change-val change-zero">0 bps</td></tr>
+        <tr><td>Aug 2024</td><td><span class="badge badge-pause">Pause</span></td><td>6.50%</td><td class="rate-after">6.50%</td><td class="change-val change-zero">0 bps</td></tr>
+        <tr><td>Oct 2024</td><td><span class="badge badge-pause">Pause</span></td><td>6.50%</td><td class="rate-after">6.50%</td><td class="change-val change-zero">0 bps</td></tr>
+        <tr><td>Dec 2024</td><td><span class="badge badge-pause">Pause</span></td><td>6.50%</td><td class="rate-after">6.50%</td><td class="change-val change-zero">0 bps</td></tr>
+        <tr><td>Feb 2025</td><td><span class="badge badge-cut">Easing</span></td><td>6.50%</td><td class="rate-after">6.25%</td><td class="change-val change-neg">–25 bps</td></tr>
+        <tr><td>Apr 2025</td><td><span class="badge badge-cut">Easing</span></td><td>6.25%</td><td class="rate-after">6.00%</td><td class="change-val change-neg">–25 bps</td></tr>
+        <tr><td>Jun 2025</td><td><span class="badge badge-cut">Easing</span></td><td>6.00%</td><td class="rate-after">5.50%</td><td class="change-val change-neg">–50 bps</td></tr>
+        <tr><td>Oct 2025</td><td><span class="badge badge-pause">Pause</span></td><td>5.50%</td><td class="rate-after">5.50%</td><td class="change-val change-zero">0 bps</td></tr>
+        <tr><td>Dec 2025</td><td><span class="badge badge-cut">Easing</span></td><td>5.50%</td><td class="rate-after">5.25%</td><td class="change-val change-neg">–25 bps</td></tr>
+        <tr><td>Feb 2026</td><td><span class="badge badge-pause">Pause</span></td><td>5.25%</td><td class="rate-after">5.25%</td><td class="change-val change-zero">0 bps</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="highlight-box" style="margin-top:28px;">
+    <strong>Key structural observation:</strong> The decade 2015–2025 can be divided into five clear phases: (1) <em>Easing 2015–17</em> — cumulative 200 bps cut as the inflation targeting framework was institutionalised; (2) <em>Brief tightening 2018</em> — oil and rupee pressures; (3) <em>COVID easing 2019–22</em> — 250 bps of cuts reaching the historic 4% floor; (4) <em>Aggressive normalisation 2022–23</em> — 250 bps of hikes in under 12 months, the fastest tightening cycle in modern Indian monetary history; followed by (5) <em>Gradual easing from 2025</em>.
+    <p style="margin-top:12px; font-size:13px; color:var(--ink-light);">Sources: RBI Annual Report 2020-21; Patra et al. (2021), RBI Bulletin; World Bank Working Paper 9422 (Inflation Targeting in India); IMF Working Paper WP/17/32.</p>
+  </div>
+
+  <div class="chart-card full" style="margin-top: 36px;">
+    <div class="chart-title">Five Phases of Monetary Policy — Annotated</div>
+    <div class="chart-subtitle">Colour bands mark each structural phase</div>
+    <div class="chart-canvas-wrap" style="height: 320px;">
+      <canvas id="phasedRepoChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Phase explanation cards -->
+  <div class="phase-cards">
+    <div class="phase-card">
+      <div class="phase-bar" style="background:#1a5c2a;"></div>
+      <div class="phase-name">Phase 1 — Easing</div>
+      <div class="phase-period">Jan 2015 – Jun 2017</div>
+      <div class="phase-desc">–200 bps. Inflation Targeting framework beds in; CPI falls toward 4%.</div>
+    </div>
+    <div class="phase-card">
+      <div class="phase-bar" style="background:#8a1a1a;"></div>
+      <div class="phase-name">Phase 2 — Tightening</div>
+      <div class="phase-period">Jun 2018 – Aug 2018</div>
+      <div class="phase-desc">+50 bps. Oil spike above $75, rupee depreciation, CPI re-accelerating.</div>
+    </div>
+    <div class="phase-card">
+      <div class="phase-bar" style="background:#b8860b;"></div>
+      <div class="phase-name">Phase 3 — COVID Easing</div>
+      <div class="phase-period">Feb 2019 – May 2020</div>
+      <div class="phase-desc">–265 bps to historic 4% floor. 28-month accommodative hold.</div>
+    </div>
+    <div class="phase-card">
+      <div class="phase-bar" style="background:#8a1a1a;"></div>
+      <div class="phase-name">Phase 4 — Normalisation</div>
+      <div class="phase-period">May 2022 – Feb 2023</div>
+      <div class="phase-desc">+250 bps in 9 months. Fastest tightening in modern RBI history.</div>
+    </div>
+    <div class="phase-card">
+      <div class="phase-bar" style="background:#b8860b;"></div>
+      <div class="phase-name">Phase 5 — Pause → Ease</div>
+      <div class="phase-period">Apr 2023 – Present</div>
+      <div class="phase-desc">Record 11-meeting hold at 6.5%. New easing: –125 bps in 2025.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SECTION 2: MPC STATEMENTS ── -->
+<section id="mpc">
+  <div class="section-header">
+    <div class="section-number">Task 02</div>
+    <h2 class="section-title">Reading and Interpreting MPC Statements</h2>
+  </div>
+
+  <div class="mpc-grid">
+
+    <!-- Card 1: Oct 2016 -->
+    <div class="mpc-card">
+      <div class="mpc-card-header">
+        <div>
+          <div class="mpc-date">04 October 2016</div>
+          <div style="font-family: var(--font-display); font-size: 15px; margin-top:4px;">First MPC-era cut under Patel</div>
+        </div>
+        <div><span class="badge badge-cut">Easing</span></div>
+      </div>
+      <div class="mpc-body">
+        <div class="mpc-label">Key Economic Concerns</div>
+        <div class="mpc-concern">Low rural wages, tepid private investment, demonetisation uncertainty, and CPI trending toward target (≈5%)</div>
+        <div class="mpc-label">MPC Quote (from RBI Resolution)</div>
+        <div class="mpc-quote">"The fourth bi-monthly monetary policy statement assessed that the path of inflation is expected to be below 5 per cent by Q4 2016-17."</div>
+        <div class="mpc-label">Policy Interpretation</div>
+        <div class="mpc-interpretation">With CPI clearly on a downward path and rural demand languishing, the newly constituted MPC used its first formal meeting to signal the transition from the previous Governor's cautious posture to a more explicitly growth-supportive stance — a 25 bps cut that demonstrated institutional confidence in the inflation targeting architecture. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7309432/" target="_blank" class="interp-cite">Monetary Policy Framework in India, PMC (2020)</a></div>
+      </div>
+    </div>
+
+    <!-- Card 2: Feb 2019 -->
+    <div class="mpc-card">
+      <div class="mpc-card-header">
+        <div>
+          <div class="mpc-date">07 February 2019</div>
+          <div style="font-family: var(--font-display); font-size: 15px; margin-top:4px;">New Governor signals dovish pivot</div>
+        </div>
+        <div><span class="badge badge-cut">Easing</span></div>
+      </div>
+      <div class="mpc-body">
+        <div class="mpc-label">Key Economic Concerns</div>
+        <div class="mpc-concern">Slowing growth (GDP 6.6% FY19), NBFC liquidity stress, declining headline CPI (2.2%), pre-election fiscal uncertainty</div>
+        <div class="mpc-label">MPC Quote (from RBI Resolution, Feb 2019)</div>
+        <div class="mpc-quote">"The decision of the MPC is consistent with the revised neutral stance of monetary policy… which is aimed at achieving the medium-term target for CPI inflation of 4%."</div>
+        <div class="mpc-label">Policy Interpretation</div>
+        <div class="mpc-interpretation">Governor Das's first MPC meeting reversed the previous tightening cycle, cutting by 25 bps and shifting the stance to "neutral." With headline inflation at a 19-month low of 2.2%, well below the 4% target, the MPC had clear headroom to prioritise faltering growth — a decision also informed by the NBFC crisis that was constricting credit to the real economy. <a href="https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=46302" target="_blank" class="interp-cite">RBI MPC Resolution, Feb 2019</a></div>
+      </div>
+    </div>
+
+    <!-- Card 3: 27 Mar 2020 — COVID -->
+    <div class="mpc-card">
+      <div class="mpc-card-header">
+        <div>
+          <div class="mpc-date">27 March 2020 <span class="covid-tag">COVID</span></div>
+          <div style="font-family: var(--font-display); font-size: 15px; margin-top:4px;">Emergency off-cycle cut</div>
+        </div>
+        <div><span class="badge badge-cut">Easing –75 bps</span></div>
+      </div>
+      <div class="mpc-body">
+        <div class="mpc-label">Key Economic Concerns</div>
+        <div class="mpc-concern">National lockdown, GDP contraction imminent, global demand collapse, financial market dislocation, credit freeze</div>
+        <div class="mpc-label">MPC Quote (RBI Press Release, Mar 2020)</div>
+        <div class="mpc-quote">"The Reserve Bank will continue to remain vigilant and will not hesitate to use any instrument — conventional and unconventional — to mitigate the impact of COVID-19."</div>
+        <div class="mpc-label">Policy Interpretation</div>
+        <div class="mpc-interpretation">This off-cycle emergency meeting convened after just seven weeks because the severity of the COVID shock demanded immediate signalling. The 75 bps cut, the largest single move since 2009, was explicitly framed as "pre-emptive." The RBI simultaneously announced a ₹3.74 lakh crore liquidity package via TLTROs, CRR cuts and MSF relaxations — amounting to approximately 1.8% of GDP. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10199284/" target="_blank" class="interp-cite">Sengupta &amp; Vardhan, PMC (2023) — RBI COVID Bond Market Study</a></div>
+      </div>
+    </div>
+
+    <!-- Card 4: May 2020 — COVID -->
+    <div class="mpc-card">
+      <div class="mpc-card-header">
+        <div>
+          <div class="mpc-date">22 May 2020 <span class="covid-tag">COVID</span></div>
+          <div style="font-family: var(--font-display); font-size: 15px; margin-top:4px;">Deepening the pandemic response</div>
+        </div>
+        <div><span class="badge badge-cut">Easing –40 bps</span></div>
+      </div>
+      <div class="mpc-body">
+        <div class="mpc-label">Key Economic Concerns</div>
+        <div class="mpc-concern">GDP contraction of –23.9% (Q1 FY21) anticipated; second COVID wave fears; food inflation elevated but oil prices crashed</div>
+        <div class="mpc-label">MPC Quote (RBI Resolution, May 2020)</div>
+        <div class="mpc-quote">"The outlook is highly uncertain; GDP growth in 2020-21 is now estimated to be negative… the MPC was of the view that a deeper cut in the policy rate was warranted."</div>
+        <div class="mpc-label">Policy Interpretation</div>
+        <div class="mpc-interpretation">The May cut brought the repo rate to a historic floor of 4%. The MPC openly acknowledged unprecedented uncertainty and chose to "look through" temporarily elevated food inflation, judging it a supply-side shock. This decision established the accommodative stance maintained for nearly two years. The priority was unambiguously growth support — a choice supported by India's improved inflation-expectation anchoring under FIT. <a href="https://cepr.org/voxeu/columns/inflation-targeting-india-interim-assessment" target="_blank" class="interp-cite">Eichengreen &amp; Gupta, CEPR VoxEU (2021)</a></div>
+      </div>
+    </div>
+
+    <!-- Card 5: Oct 2020 — COVID -->
+    <div class="mpc-card">
+      <div class="mpc-card-header">
+        <div>
+          <div class="mpc-date">09 October 2020 <span class="covid-tag">COVID</span></div>
+          <div style="font-family: var(--font-display); font-size: 15px; margin-top:4px;">Pause amid inflation tension</div>
+        </div>
+        <div><span class="badge badge-pause">Pause — 4.00%</span></div>
+      </div>
+      <div class="mpc-body">
+        <div class="mpc-label">Key Economic Concerns</div>
+        <div class="mpc-concern">CPI at 7.3–7.6% (above 6% upper band), persistent food inflation, but GDP contraction continuing; a genuine policy dilemma</div>
+        <div class="mpc-label">MPC Quote (RBI Minutes, Oct 2020)</div>
+        <div class="mpc-quote">"While inflation has been above the tolerance band for several months, the MPC judges that the underlying factors are essentially supply shocks which should dissipate over the ensuing months."</div>
+        <div class="mpc-label">Policy Interpretation</div>
+        <div class="mpc-interpretation">This pause represents the sharpest growth-inflation dilemma of the COVID period. Rather than hiking in response to above-target inflation, the MPC reinterpreted the data as transitory and supply-driven. This distinction between demand-driven inflation (which warrants rate action) and supply-side food price pressures (which don't) is central to flexible inflation targeting theory — and was explicitly supported by academic evidence on India's FIT regime. <a href="https://documents1.worldbank.org/curated/en/480251601919547142/pdf/Inflation-Targeting-in-India-An-Interim-Assessment.pdf" target="_blank" class="interp-cite">World Bank WP 9422 — Inflation Targeting in India (2020)</a></div>
+      </div>
+    </div>
+
+    <!-- Card 6: Jun 2022 -->
+    <div class="mpc-card">
+      <div class="mpc-card-header">
+        <div>
+          <div class="mpc-date">08 June 2022</div>
+          <div style="font-family: var(--font-display); font-size: 15px; margin-top:4px;">Normalisation at pace</div>
+        </div>
+        <div><span class="badge badge-hike">Tightening +50 bps</span></div>
+      </div>
+      <div class="mpc-body">
+        <div class="mpc-label">Key Economic Concerns</div>
+        <div class="mpc-concern">CPI at 7.8% (6-year high), Ukraine war driving food and fuel inflation, rupee depreciating, global central banks in synchronised tightening</div>
+        <div class="mpc-label">MPC Quote (Governor Das, Jun 2022)</div>
+        <div class="mpc-quote">"Monetary policy should persevere further in its stance of withdrawal of accommodation to ensure that inflation moves close to the target of 4.0 per cent over the medium term."</div>
+        <div class="mpc-label">Policy Interpretation</div>
+        <div class="mpc-interpretation">After the surprise off-cycle hike in May 2022, the June MPC confirmed that the easing cycle was decisively over. The phrase "withdrawal of accommodation" marked a formal linguistic pivot — signalling a regime change. The speed of tightening (250 bps in under 12 months) reflected concern that prolonged accommodation had allowed inflation expectations to drift upward, threatening the credibility of the inflation-targeting framework established in 2016. <a href="https://www.orfonline.org/expert-speak/deciphering-rbis-monetary-policy-stance" target="_blank" class="interp-cite">Observer Research Foundation — Deciphering RBI's Monetary Policy Stance (2023)</a></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── SECTION 3: MACRO CONTEXT ── -->
+<section id="macro">
+  <div class="section-header">
+    <div class="section-number">Task 03</div>
+    <h2 class="section-title">Macroeconomic Context</h2>
+    <p class="section-subtitle">GDP growth, CPI inflation, and the policy repo rate plotted over the same period. Data sourced from MOSPI, RBI Handbook of Statistics.</p>
+  </div>
+
+  <p class="prose">The three graphs below reveal the underlying logic of monetary policy: the RBI tightened when inflation rose, eased when growth faltered, and navigated a particularly difficult tightrope during 2020–22 when high inflation coexisted with negative growth — a rare stagflationary-adjacent scenario that tested the limits of flexible inflation targeting.</p>
+
+  <p class="prose" style="margin-top:0;">&nbsp;</p>
+
+  <div class="chart-grid">
+    <div class="chart-card full">
+      <div class="chart-title">GDP Growth Rate (Annual %)</div>
+      <div class="chart-subtitle">Real GDP growth · FY2015–16 to FY2025–26 · Source: MOSPI / World Bank</div>
+      <div class="chart-canvas-wrap">
+        <canvas id="gdpChart"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-title">CPI Inflation (Annual %)</div>
+      <div class="chart-subtitle">Consumer Price Index · Annual average · Source: RBI / MOSPI</div>
+      <div class="chart-canvas-wrap">
+        <canvas id="cpiChart"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-title">Policy Repo Rate (Year-end %)</div>
+      <div class="chart-subtitle">Year-end rate · Source: RBI MPC Statements</div>
+      <div class="chart-canvas-wrap">
+        <canvas id="repoYChart"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-card full">
+      <div class="chart-title">Inflation vs Repo Rate — The Policy Dance</div>
+      <div class="chart-subtitle">CPI inflation against the policy repo rate · Shaded region = RBI tolerance band (2–6%)</div>
+      <div class="chart-canvas-wrap" style="height: 300px;">
+        <canvas id="overlayChart"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-card full">
+      <div class="chart-title">GDP Growth, CPI Inflation &amp; Repo Rate — Three-Way Relationship</div>
+      <div class="chart-subtitle">All three macro variables on a single axis · FY2015–16 to FY2025–26 · Source: MOSPI, RBI</div>
+      <div class="chart-canvas-wrap" style="height: 320px;">
+        <canvas id="tripleChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight-box" style="margin-top:28px;">
+    <strong>Critical observation:</strong> The graphs reveal that monetary policy was broadly reactive rather than pre-emptive during 2020–22. CPI breached the 6% upper band in early 2020 — before COVID — and remained elevated throughout the pandemic, yet the MPC held rates at 4% until May 2022. This 28-month lag between the inflation breach and rate normalisation is the central policy controversy of the decade, debated extensively in the MPC's own published minutes.
+    <p style="margin-top:10px; font-size:12px; color:var(--ink-light);">
+      Sources: <a href="https://documents1.worldbank.org/curated/en/480251601919547142/pdf/Inflation-Targeting-in-India-An-Interim-Assessment.pdf" target="_blank" class="interp-cite" style="font-size:11px;">World Bank WP 9422 — Inflation Targeting in India (2021)</a> &nbsp;·&nbsp; <a href="https://cepr.org/voxeu/columns/inflation-targeting-india-interim-assessment" target="_blank" class="interp-cite" style="font-size:11px;">Eichengreen &amp; Gupta, CEPR VoxEU (2021)</a>
+    </p>
+  </div>
+</section>
+
+<!-- ── SECTION 4: COVID RESPONSE ── -->
+<section id="covid">
+  <div class="section-header">
+    <div class="section-number">Task 04</div>
+    <h2 class="section-title">Policy Response During COVID-19</h2>
+    <p class="section-subtitle">A comprehensive assessment of the RBI's monetary policy choices from March 2020 to December 2022.</p>
+  </div>
+
+  <div class="covid-banner">
+    <h3>The COVID Policy Record at a Glance</h3>
+    <p>India's monetary policy response to COVID-19 was one of the most aggressive easing cycles in the RBI's post-independence history. Within 60 days of the national lockdown, the MPC had cut rates by 115 basis points — more than the cumulative easing of the entire 2015–17 cycle — while simultaneously deploying unconventional tools including Targeted Long-Term Repo Operations (TLTROs), targeted credit facilities, and loan moratoriums.</p>
+    <div class="covid-stats">
+      <div class="covid-stat"><div class="num">–115</div><div class="desc">bps cut in 60 days (Mar–May 2020)</div></div>
+      <div class="covid-stat"><div class="num">4.00%</div><div class="desc">Historic policy rate floor (2020–22)</div></div>
+      <div class="covid-stat"><div class="num">28 months</div><div class="desc">Duration of 4% rate floor (May 2020–Apr 2022)</div></div>
+    </div>
+  </div>
+
+  <div class="analysis-block">
+    <h4>How the RBI Justified its Pandemic Stance</h4>
+    <p>The RBI's COVID justification rested on three interconnected arguments. First, the inflation above the 6% band during 2020 was explicitly characterised as <em>transitory and supply-driven</em> — unseasonal rains disrupting vegetable supply chains, pandemic-induced logistics bottlenecks — rather than excess demand, making rate hikes counterproductive. The RBI Annual Report (2020–21) records this framing explicitly, noting that "supply shocks" rather than demand pressures were the dominant inflationary driver during the period (Reserve Bank of India, 2021). Second, the MPC repeatedly invoked its mandate's flexibility clause, arguing that flexible inflation targeting permits the central bank to "look through" temporary inflation when the broader macroeconomic context warrants. This position is consistent with the theoretical framework described by Eichengreen et al. (2021), who found that better-anchored inflation expectations under the FIT regime gave the RBI greater policy room to respond to the COVID shock without triggering a de-anchoring of expectations. Third, the alternative — tightening into a GDP contraction of –7.3% (FY21) — was judged to be far more damaging to the economy's medium-term growth potential than tolerating temporarily elevated prices.</p>
+    <p style="margin-top:10px; font-size:12px; color:var(--ink-light);">Reserve Bank of India. (2021). <em>Annual Report 2020–21</em>. RBI. <a href="https://rbi.org.in/scripts/AnnualReportPublications.aspx?Id=1316" target="_blank" class="interp-cite">rbi.org.in</a> &nbsp;·&nbsp; Eichengreen, B., Gupta, P., &amp; Choudhary, R. (2021). <em>Inflation Targeting in India: An Interim Assessment</em>. World Bank Policy Research Working Paper No. 9422. <a href="https://documents1.worldbank.org/curated/en/480251601919547142/pdf/Inflation-Targeting-in-India-An-Interim-Assessment.pdf" target="_blank" class="interp-cite">World Bank</a></p>
+  </div>
+
+  <div class="analysis-block">
+    <h4>The Balance Between Growth Support and Price Stability</h4>
+    <p>The tension between growth and price stability was most acute during August–December 2020, when CPI averaged above 7% while the economy was contracting. The MPC's October 2020 resolution makes this dilemma explicit — noting that inflation was "above the tolerance band" but choosing to hold rates regardless, reasoning that supply shocks dissipate on their own. In hindsight, this judgement appears partially vindicated: food inflation did soften by Q1 FY22 as supply chains normalised. However, critics — including dissenting MPC members in published minutes — argued that the prolonged accommodation contributed to inflation becoming entrenched by 2022, when the Ukraine war layered additional supply-side pressures on an already inflation-prone economy. As Patra et al. (2021) note in the RBI Bulletin, food-price shocks in India have a tendency to feed into core inflation through wage and markup channels — a dynamic that weakens the case for simply "looking through" supply-driven price pressures. The subsequent tightening of 250 bps in 2022–23, one of the fastest in any major emerging market, lends weight to the view that some post-COVID inflation was not purely transitory (Eichengreen &amp; Gupta, 2024).</p>
+    <p style="margin-top:10px; font-size:12px; color:var(--ink-light);">Patra, M. D., Behera, H., &amp; John, J. (2021). Is the Phillips curve in India dead, inert and stirring to life or alive and well? <em>RBI Bulletin</em>. Reserve Bank of India. <a href="https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=20580" target="_blank" class="interp-cite">rbi.org.in</a> &nbsp;·&nbsp; Eichengreen, B., &amp; Gupta, P. (2024). Inflation targeting in India: A further assessment. <em>Indian Economic Review</em>. <a href="https://journals.sagepub.com/doi/10.1177/00252921241289522" target="_blank" class="interp-cite">Sage Journals</a></p>
+  </div>
+
+  <div class="analysis-block">
+    <h4>Consistency with Macroeconomic Conditions</h4>
+    <p>Assessing consistency requires separating two sub-periods. For <strong>2020–21</strong>, the aggressive easing was broadly justified — GDP contracted 7.3%, the sharpest in Indian post-independence history, and there was genuine uncertainty about the recovery path. Rate cuts and liquidity injection were textbook macro-stabilisation responses under these conditions, and the Monetary Policy Framework in India literature broadly supports this assessment (Das et al., 2020). For <strong>2021–22</strong>, however, consistency becomes more contestable. By mid-2021, high-frequency indicators — e-way bills, GST collections, PMI — pointed to a V-shaped recovery in manufacturing. CPI remained persistently above 5.5%, and global commodity prices were already rising before the Ukraine conflict began. A reasonable case can be made that the MPC could have signalled a stance change earlier — perhaps in October 2021 — rather than waiting until April 2022. The delay likely reflects the institutional constraints of a forward-guidance framework: once the MPC publicly committed to remaining "accommodative at least into the next financial year," reversing that signal required building a new committee consensus, not merely an analytical one. Compared to peer emerging market central banks — Brazil's BCB began hiking in March 2021, South Africa's SARB in November 2021 — the RBI's delayed exit from accommodation stands out as notably late (Observer Research Foundation, 2023).</p>
+    <p style="margin-top:10px; font-size:12px; color:var(--ink-light);">Das, S., Bhattacharya, R., &amp; Bhattacharya, I. (2020). Monetary policy framework in India. <em>Indian Economic Review</em>, 55, 117–154. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7309432/" target="_blank" class="interp-cite">PMC</a> &nbsp;·&nbsp; Observer Research Foundation. (2023). Deciphering RBI's monetary policy stance. <a href="https://www.orfonline.org/expert-speak/deciphering-rbis-monetary-policy-stance" target="_blank" class="interp-cite">orfonline.org</a></p>
+  </div>
+</section>
+
+<!-- ── TASK 05: REQUIRED TABLE ── -->
+<section id="req-table">
+  <div class="section-header">
+    <div class="section-number">Task 05</div>
+    <h2 class="section-title">MPC Policy Note Extraction</h2>
+  </div>
+
+  <div class="table-wrap req-table">
+    <table>
+      <thead>
+        <tr>
+          <th>MPC Meeting Date</th>
+          <th>Repo Rate Decision</th>
+          <th>Key Economic Concern</th>
+          <th>One Sentence from MPC Statement</th>
+          <th>Policy Reasoning Interpretation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>27 March 2020</td>
+          <td><span class="badge badge-cut">Cut –75 bps</span><br><small style="color:var(--ink-light); font-size:11px;">5.15% → 4.40%</small></td>
+          <td>National lockdown; GDP collapse; credit market freeze; global demand destruction</td>
+          <td class="q-cell">"The Reserve Bank will continue to remain vigilant and will not hesitate to use any instrument — conventional and unconventional — to mitigate the impact of COVID-19."</td>
+          <td style="font-size:12px; color:var(--ink-mid); line-height:1.6;">The off-cycle meeting — the first since 2013 — produced the largest single rate cut in a decade. The 75 bps reduction was explicitly framed as pre-emptive, aimed at forestalling a credit crunch and restoring market confidence at a moment of acute uncertainty (Reserve Bank of India, 2021). By invoking unconventional tools alongside rate action, the MPC extended monetary policy beyond its conventional remit — a response consistent with what Sengupta &amp; Vardhan (2023) characterise as the RBI's most aggressive liquidity intervention since the 2008 global financial crisis. <span style="display:block;margin-top:6px;font-size:10px;color:var(--ink-light);">RBI Annual Report 2020–21 · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10199284/" target="_blank" class="interp-cite">Sengupta &amp; Vardhan, PMC (2023)</a></span></td>
+        </tr>
+        <tr>
+          <td>22 May 2020</td>
+          <td><span class="badge badge-cut">Cut –40 bps</span><br><small style="color:var(--ink-light); font-size:11px;">4.40% → 4.00%</small></td>
+          <td>GDP growth projected negative for FY21; lockdown extending; investment and consumption both collapsing</td>
+          <td class="q-cell">"The outlook is highly uncertain; GDP growth in 2020-21 is now estimated to be negative… the MPC was of the view that a deeper cut in the policy rate was warranted."</td>
+          <td style="font-size:12px; color:var(--ink-mid); line-height:1.6;">The May cut established a 4% floor — a historic low — accompanied by forward guidance that would hold for nearly two years. The MPC's direct admission of negative GDP growth was an unusual institutional acknowledgement of macroeconomic reality. As Eichengreen et al. (2021) argue, the better-anchored inflation expectations under the FIT regime gave the RBI the credibility space to prioritise growth at this moment without triggering an expectations de-anchoring — a luxury unavailable to less credible central banks. <span style="display:block;margin-top:6px;font-size:10px;color:var(--ink-light);"><a href="https://documents1.worldbank.org/curated/en/480251601919547142/pdf/Inflation-Targeting-in-India-An-Interim-Assessment.pdf" target="_blank" class="interp-cite">Eichengreen, Gupta &amp; Choudhary, World Bank WP 9422 (2021)</a></span></td>
+        </tr>
+        <tr>
+          <td>09 October 2020</td>
+          <td><span class="badge badge-pause">Pause — 4.00%</span></td>
+          <td>CPI at 7.3–7.6% (above the 6% tolerance band); food inflation persistent; recovery fragile</td>
+          <td class="q-cell">"While inflation has been above the tolerance band for several months, the MPC judges that the underlying factors are essentially supply shocks which should dissipate over the ensuing months."</td>
+          <td style="font-size:12px; color:var(--ink-mid); line-height:1.6;">This pause is arguably the MPC's most contested decision of the pandemic period. Facing above-band inflation, the committee chose to hold, classifying price pressures as supply-driven and therefore outside the reach of monetary intervention. This reasoning draws directly from flexible inflation targeting theory, which permits "looking through" transitory supply shocks (Eichengreen et al., 2021). However, Patra et al. (2021) caution that food-price inflation in India tends to feed into core prices through wage and markup channels — a dynamic that complicates the clean supply-demand distinction the MPC relied on. <span style="display:block;margin-top:6px;font-size:10px;color:var(--ink-light);"><a href="https://cepr.org/voxeu/columns/inflation-targeting-india-interim-assessment" target="_blank" class="interp-cite">Eichengreen &amp; Gupta, CEPR VoxEU (2021)</a> · <a href="https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=20580" target="_blank" class="interp-cite">Patra et al., RBI Bulletin (2021)</a></span></td>
+        </tr>
+        <tr>
+          <td>05 February 2021</td>
+          <td><span class="badge badge-pause">Pause — 4.00%</span></td>
+          <td>Recovery underway but uneven; vaccine rollout begun; CPI moderating to 5.9%; output gap still negative</td>
+          <td class="q-cell">"The MPC decided to continue with the accommodative stance as long as necessary to sustain growth on a durable basis and continue to mitigate the impact of COVID-19 on the economy."</td>
+          <td style="font-size:12px; color:var(--ink-mid); line-height:1.6;">By February 2021, the V-shaped recovery was taking shape in manufacturing, yet the MPC maintained its accommodative stance — introducing the phrase "as long as necessary," a commitment device borrowed from advanced economy central banks. This forward guidance was partly designed to anchor borrowing-cost expectations and support investment planning, but it also created a path-dependency problem: committing to accommodation made subsequent tightening institutionally harder. Das et al. (2020) note that the MPC's communication framework at this stage prioritised credibility through consistency over flexibility — a trade-off that would become costly when inflation proved stickier than anticipated in 2022. <span style="display:block;margin-top:6px;font-size:10px;color:var(--ink-light);"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7309432/" target="_blank" class="interp-cite">Das et al., Indian Economic Review / PMC (2020)</a></span></td>
+        </tr>
+        <tr>
+          <td>08 June 2022</td>
+          <td><span class="badge badge-hike">Hike +50 bps</span><br><small style="color:var(--ink-light); font-size:11px;">4.40% → 4.90%</small></td>
+          <td>CPI at 7.8% (6-year high); Ukraine war inflating commodity and food prices; rupee depreciating sharply</td>
+          <td class="q-cell">"Monetary policy should persevere further in its stance of withdrawal of accommodation to ensure that inflation moves close to the target of 4.0 per cent over the medium term."</td>
+          <td style="font-size:12px; color:var(--ink-mid); line-height:1.6;">The June hike confirmed the end of the pandemic easing cycle. The phrase "withdrawal of accommodation" marked a formal linguistic regime change — signalling not just a rate move but a shift in the MPC's operative framework back toward inflation-targeting orthodoxy. With the real policy rate deeply negative (repo 4% vs. CPI 7.8%), continued inaction risked de-anchoring inflation expectations and undermining the credibility of the FIT framework built since 2016 (Observer Research Foundation, 2023). The 250 bps tightening that followed over nine months was, by any measure, one of the most compressed normalisation cycles in Indian monetary history. <span style="display:block;margin-top:6px;font-size:10px;color:var(--ink-light);"><a href="https://www.orfonline.org/expert-speak/deciphering-rbis-monetary-policy-stance" target="_blank" class="interp-cite">Observer Research Foundation (2023)</a></span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ── REFERENCES ── -->
+<section id="references">
+  <div class="section-header">
+    <h2 class="section-title">References &amp; Data Sources</h2>
+  </div>
+
+  <div class="refs-grid">
+    <div class="refs-col">
+      <div class="refs-group-title">Academic Papers &amp; Working Papers</div>
+      <ol class="refs-list">
+        <li>Das, S., Bhattacharya, R., &amp; Bhattacharya, I. (2020). Monetary policy framework in India. <em>Indian Economic Review</em>, 55, 117–154. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7309432/" target="_blank" class="ref-link">pmc.ncbi.nlm.nih.gov</a></li>
+        <li>Eichengreen, B., Gupta, P., &amp; Choudhary, R. (2021). <em>Inflation targeting in India: An interim assessment</em>. World Bank Policy Research Working Paper No. 9422. <a href="https://documents1.worldbank.org/curated/en/480251601919547142/pdf/Inflation-Targeting-in-India-An-Interim-Assessment.pdf" target="_blank" class="ref-link">worldbank.org</a></li>
+        <li>Eichengreen, B., &amp; Gupta, P. (2021). Inflation targeting in India: An interim assessment. <em>CEPR VoxEU</em>. <a href="https://cepr.org/voxeu/columns/inflation-targeting-india-interim-assessment" target="_blank" class="ref-link">cepr.org</a></li>
+        <li>Eichengreen, B., &amp; Gupta, P. (2024). Inflation targeting in India: A further assessment. <em>Indian Economic Review</em>. Sage Publications. <a href="https://journals.sagepub.com/doi/10.1177/00252921241289522" target="_blank" class="ref-link">sagepub.com</a></li>
+        <li>Patra, M. D., Behera, H., &amp; John, J. (2021). Is the Phillips curve in India dead, inert and stirring to life or alive and well? <em>RBI Bulletin</em>. Reserve Bank of India. <a href="https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=20580" target="_blank" class="ref-link">rbi.org.in</a></li>
+        <li>Sengupta, R., &amp; Vardhan, H. (2023). Impact of RBI's monetary policy announcements on government bond yields: Evidence from the pandemic. <em>PMC / Indian Economic Review</em>. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10199284/" target="_blank" class="ref-link">pmc.ncbi.nlm.nih.gov</a></li>
+      </ol>
+
+      <div class="refs-group-title" style="margin-top:28px;">Policy Reports &amp; Think Tanks</div>
+      <ol class="refs-list" start="7">
+        <li>Observer Research Foundation. (2023). Deciphering RBI's monetary policy stance. <em>ORF Expert Speak</em>. <a href="https://www.orfonline.org/expert-speak/deciphering-rbis-monetary-policy-stance" target="_blank" class="ref-link">orfonline.org</a></li>
+        <li>Reserve Bank of India. (2019). <em>Monetary Policy Committee Resolution, February 2019</em>. RBI Press Release. <a href="https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=46302" target="_blank" class="ref-link">rbi.org.in</a></li>
+        <li>Reserve Bank of India. (2021). <em>Annual Report 2020–21</em>. RBI. <a href="https://rbi.org.in/scripts/AnnualReportPublications.aspx?Id=1316" target="_blank" class="ref-link">rbi.org.in</a></li>
+      </ol>
+    </div>
+
+    <div class="refs-col">
+      <div class="refs-group-title">Data Sources</div>
+      <ol class="refs-list" start="10">
+        <li>Reserve Bank of India. (2024). <em>Handbook of Statistics on the Indian Economy</em>. RBI. Policy repo rate series, CPI data. <a href="https://www.rbi.org.in/scripts/AnnualPublications.aspx?head=Handbook%20of%20Statistics%20on%20Indian%20Economy" target="_blank" class="ref-link">rbi.org.in</a></li>
+        <li>Ministry of Statistics and Programme Implementation (MOSPI). (2024). <em>National Accounts Statistics</em>. Government of India. Real GDP growth rate series FY2015–16 to FY2025–26. <a href="https://mospi.gov.in/national-account-statistics" target="_blank" class="ref-link">mospi.gov.in</a></li>
+        <li>Reserve Bank of India. (2015–2026). <em>MPC Monetary Policy Statements and Press Releases</em>. All direct quotes in this assignment are sourced from official RBI press releases. <a href="https://www.rbi.org.in/scripts/Annualpolicy.aspx" target="_blank" class="ref-link">rbi.org.in</a></li>
+        <li>World Bank. (2024). <em>World Development Indicators — India GDP growth (annual %)</em>. <a href="https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=IN" target="_blank" class="ref-link">data.worldbank.org</a></li>
+      </ol>
+
+      <div class="refs-group-title" style="margin-top:28px;">Monetary Policy Framework</div>
+      <ol class="refs-list" start="14">
+        <li>Reserve Bank of India. (2014). <em>Report of the Expert Committee to Revise and Strengthen the Monetary Policy Framework</em> (Urjit Patel Committee Report). RBI.</li>
+        <li>Government of India. (2016). <em>Monetary Policy Framework Agreement and Amendment to RBI Act, 1934</em>. Ministry of Finance.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div style="font-family: var(--font-display); color: rgba(255,255,255,0.85); font-size: 18px; margin-bottom: 12px;">India's Monetary Policy 2015–2025</div>
+      <p>A critical appraisal of MPC decisions in the context of macroeconomic conditions, with special focus on the COVID-19 period.</p>
+    </div>
+    <div style="text-align:right;">
+      <div style="color: rgba(255,255,255,0.85); font-family: var(--font-display); font-size: 17px; margin-bottom: 10px;">Ayush Prabhat</div>
+      <p>Assignment 1 : ECO904E</p>
+      <p style="margin-top:4px;">Macroeconomics for Business and Policy</p>
+      <p style="margin-top:4px;">M.Sc. Economics &amp; Data Analytics</p>
+      <p style="margin-top:4px; color:rgba(255,255,255,0.6);">Indian Institute of Technology Kanpur</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+const years = ['FY16','FY17','FY18','FY19','FY20','FY21','FY22','FY23','FY24','FY25'];
+const gdpData = [8.0, 8.3, 6.8, 6.5, 4.0, -6.6, 8.7, 7.0, 8.2, 6.8];
+const cpiData = [4.9, 4.5, 3.6, 3.4, 4.8, 6.2, 5.5, 6.7, 5.4, 4.5];
+const repoYearEnd = [6.75, 6.25, 6.00, 6.50, 5.15, 4.00, 4.00, 6.25, 6.50, 5.25];
+
+const gridColor = 'rgba(0,0,0,0.06)';
+const baseOpts = {
+  responsive: true, maintainAspectRatio: false,
+  plugins: { legend: { display: false }, tooltip: { backgroundColor: '#1a1814', titleColor: '#fff', bodyColor: 'rgba(255,255,255,0.75)', padding: 10, cornerRadius: 2 } },
+  scales: {
+    x: { grid: { color: gridColor }, ticks: { font: { family: 'DM Mono', size: 11 }, color: '#8a8480' } },
+    y: { grid: { color: gridColor }, ticks: { font: { family: 'DM Mono', size: 11 }, color: '#8a8480' } }
+  }
+};
+
+// Repo Rate Line Chart (full timeline)
+const repoLabels = ['Jan 15','Mar 15','Jun 15','Sep 15','Apr 16','Oct 16','Aug 17','Feb 18','Jun 18','Aug 18','Feb 19','Apr 19','Jun 19','Aug 19','Oct 19','Feb 20','Mar 20','May 20','Aug 20','Oct 20','Dec 20','Feb 21','Apr 21','Jun 21','Aug 21','Oct 21','Feb 22','May 22','Jun 22','Aug 22','Sep 22','Dec 22','Feb 23','Apr 23','Jun 23','Aug 23','Oct 23','Dec 23','Feb 24','Apr 24','Jun 24','Aug 24','Oct 24','Dec 24','Feb 25','Apr 25','Jun 25','Oct 25','Dec 25','Feb 26'];
+const repoVals = [7.75,7.50,7.25,6.75,6.50,6.25,6.00,6.00,6.25,6.50,6.25,6.00,5.75,5.40,5.15,5.15,4.40,4.00,4.00,4.00,4.00,4.00,4.00,4.00,4.00,4.00,4.00,4.40,4.90,5.40,5.90,6.25,6.50,6.50,6.50,6.50,6.50,6.50,6.50,6.50,6.50,6.50,6.50,6.50,6.25,6.00,5.50,5.50,5.25,5.25];
+
+const repoColors = repoVals.map((v,i) => i===0 ? '#c8391a' : (v < repoVals[i-1] ? '#1a5c2a' : v > repoVals[i-1] ? '#8a1a1a' : '#4a4540'));
+
+new Chart(document.getElementById('repoChart'), {
+  type: 'line',
+  data: {
+    labels: repoLabels,
+    datasets: [{
+      data: repoVals,
+      borderColor: '#1a1814',
+      borderWidth: 2,
+      pointBackgroundColor: repoColors,
+      pointBorderColor: repoColors,
+      pointRadius: 5,
+      tension: 0.1,
+      fill: false
+    }]
+  },
+  options: {
+    ...baseOpts,
+    plugins: {
+      ...baseOpts.plugins,
+      annotation: {},
+      tooltip: { ...baseOpts.plugins.tooltip, callbacks: { label: ctx => `Repo Rate: ${ctx.raw}%` } }
+    },
+    scales: {
+      x: { ...baseOpts.scales.x, ticks: { ...baseOpts.scales.x.ticks, maxRotation: 45, minRotation: 45, maxTicksLimit: 20 } },
+      y: { ...baseOpts.scales.y, min: 3.5, max: 8.5, ticks: { ...baseOpts.scales.y.ticks, callback: v => v + '%' } }
+    }
+  }
+});
+
+// GDP Chart — line
+new Chart(document.getElementById('gdpChart'), {
+  type: 'line',
+  data: {
+    labels: years,
+    datasets: [{
+      data: gdpData,
+      borderColor: '#1a5c2a',
+      backgroundColor: 'rgba(26,90,44,0.08)',
+      borderWidth: 2.5,
+      pointBackgroundColor: gdpData.map(v => v < 0 ? '#8a1a1a' : v < 5 ? '#856404' : '#1a5c2a'),
+      pointBorderColor: 'transparent',
+      pointRadius: 5,
+      tension: 0.3,
+      fill: true
+    }]
+  },
+  options: {
+    ...baseOpts,
+    scales: {
+      x: baseOpts.scales.x,
+      y: { ...baseOpts.scales.y, ticks: { ...baseOpts.scales.y.ticks, callback: v => v + '%' } }
+    },
+    plugins: { ...baseOpts.plugins, tooltip: { ...baseOpts.plugins.tooltip, callbacks: { label: ctx => `GDP Growth: ${ctx.raw}%` } } }
+  }
+});
+
+// CPI Chart
+new Chart(document.getElementById('cpiChart'), {
+  type: 'line',
+  data: {
+    labels: years,
+    datasets: [
+      {
+        label: 'CPI', data: cpiData,
+        borderColor: '#c8391a', backgroundColor: 'rgba(200,57,26,0.08)',
+        borderWidth: 2, pointRadius: 4, tension: 0.3, fill: true
+      },
+      {
+        label: 'Upper Band (6%)', data: Array(10).fill(6),
+        borderColor: 'rgba(200,57,26,0.4)', borderDash: [5,5],
+        borderWidth: 1, pointRadius: 0, fill: false
+      },
+      {
+        label: 'Target (4%)', data: Array(10).fill(4),
+        borderColor: 'rgba(26,90,44,0.4)', borderDash: [5,5],
+        borderWidth: 1, pointRadius: 0, fill: false
+      }
+    ]
+  },
+  options: {
+    ...baseOpts,
+    plugins: { legend: { display: false }, tooltip: { ...baseOpts.plugins.tooltip } },
+    scales: {
+      x: baseOpts.scales.x,
+      y: { ...baseOpts.scales.y, min: 0, max: 9, ticks: { ...baseOpts.scales.y.ticks, callback: v => v + '%' } }
+    }
+  }
+});
+
+// Repo Year Chart
+new Chart(document.getElementById('repoYChart'), {
+  type: 'line',
+  data: {
+    labels: years,
+    datasets: [{
+      data: repoYearEnd,
+      borderColor: '#1a3a5c', backgroundColor: 'rgba(26,58,92,0.08)',
+      borderWidth: 2, pointRadius: 4, tension: 0.1, fill: true
+    }]
+  },
+  options: {
+    ...baseOpts,
+    scales: {
+      x: baseOpts.scales.x,
+      y: { ...baseOpts.scales.y, min: 3, max: 7.5, ticks: { ...baseOpts.scales.y.ticks, callback: v => v + '%' } }
+    }
+  }
+});
+
+// Overlay Chart — with proper shaded band
+new Chart(document.getElementById('overlayChart'), {
+  type: 'line',
+  data: {
+    labels: years,
+    datasets: [
+      {
+        label: 'Lower Band 2%', data: Array(10).fill(2),
+        borderColor: 'rgba(26,90,44,0.7)', borderDash: [5,4],
+        borderWidth: 1.5, pointRadius: 0, fill: false, order: 4
+      },
+      {
+        label: 'Upper Band 6%', data: Array(10).fill(6),
+        borderColor: 'rgba(200,57,26,0.7)', borderDash: [5,4],
+        borderWidth: 1.5, pointRadius: 0,
+        fill: '-1', // fill to lower band dataset
+        backgroundColor: 'rgba(184,134,11,0.10)',
+        order: 3
+      },
+      {
+        label: 'CPI Inflation', data: cpiData,
+        borderColor: '#c8391a', pointBackgroundColor: '#c8391a',
+        borderWidth: 2, pointRadius: 4, tension: 0.3, fill: false, order: 1
+      },
+      {
+        label: 'Repo Rate (year-end)', data: repoYearEnd,
+        borderColor: '#1a3a5c', pointBackgroundColor: '#1a3a5c',
+        borderWidth: 2.5, pointRadius: 4, tension: 0.1, fill: false, order: 2
+      }
+    ]
+  },
+  options: {
+    ...baseOpts,
+    plugins: {
+      legend: {
+        display: true,
+        labels: { font: { family: 'DM Sans', size: 11 }, color: '#4a4540', boxWidth: 20, padding: 16 }
+      },
+      tooltip: baseOpts.plugins.tooltip
+    },
+    scales: {
+      x: baseOpts.scales.x,
+      y: { ...baseOpts.scales.y, min: 0, max: 9, ticks: { ...baseOpts.scales.y.ticks, callback: v => v + '%' } }
+    }
+  }
+});
+
+// Triple Chart — GDP, CPI, Repo Rate together
+new Chart(document.getElementById('tripleChart'), {
+  type: 'line',
+  data: {
+    labels: years,
+    datasets: [
+      {
+        label: 'GDP Growth (%)',
+        data: gdpData,
+        borderColor: '#1a5c2a', pointBackgroundColor: '#1a5c2a',
+        borderWidth: 2, pointRadius: 4, tension: 0.3,
+        fill: false, borderDash: []
+      },
+      {
+        label: 'CPI Inflation (%)',
+        data: cpiData,
+        borderColor: '#c8391a', pointBackgroundColor: '#c8391a',
+        borderWidth: 2, pointRadius: 4, tension: 0.3,
+        fill: false
+      },
+      {
+        label: 'Repo Rate — year-end (%)',
+        data: repoYearEnd,
+        borderColor: '#1a3a5c', pointBackgroundColor: '#1a3a5c',
+        borderWidth: 2.5, pointRadius: 4, tension: 0.1,
+        fill: false, borderDash: [6,3]
+      },
+      {
+        label: 'Upper Band (6%)', data: Array(10).fill(6),
+        borderColor: 'rgba(200,57,26,0.5)', borderDash: [3,3],
+        borderWidth: 1, pointRadius: 0, fill: false
+      }
+    ]
+  },
+  options: {
+    ...baseOpts,
+    plugins: {
+      legend: {
+        display: true,
+        labels: { font: { family: 'DM Sans', size: 11 }, color: '#4a4540', boxWidth: 20, padding: 16 }
+      },
+      tooltip: { ...baseOpts.plugins.tooltip, callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.raw}%` } }
+    },
+    scales: {
+      x: baseOpts.scales.x,
+      y: { ...baseOpts.scales.y, min: -8, max: 10, ticks: { ...baseOpts.scales.y.ticks, callback: v => v + '%' } }
+    }
+  }
+});
+
+// Phased Repo Rate Chart
+const phaseLabels = ['Jan 15','Mar 15','Jun 15','Sep 15','Apr 16','Oct 16','Aug 17','Feb 18','Jun 18','Aug 18','Feb 19','Apr 19','Jun 19','Aug 19','Oct 19','Feb 20','Mar 20','May 20','Aug 20','Oct 20','Dec 20','Feb 21','Apr 21','Jun 21','Aug 21','Oct 21','Feb 22','May 22','Jun 22','Aug 22','Sep 22','Dec 22','Feb 23','Apr 23','Jun 23','Aug 23','Oct 23','Dec 23','Feb 24','Apr 24','Jun 24','Aug 24','Oct 24','Dec 24','Feb 25','Apr 25','Jun 25','Oct 25','Dec 25','Feb 26'];
+const phaseVals  = [7.75,7.50,7.25,6.75,6.50,6.25,6.00,6.00,6.25,6.50,6.25,6.00,5.75,5.40,5.15,5.15,4.40,4.00,4.00,4.00,4.00,4.00,4.00,4.00,4.00,4.00,4.00,4.40,4.90,5.40,5.90,6.25,6.50,6.50,6.50,6.50,6.50,6.50,6.50,6.50,6.50,6.50,6.50,6.50,6.25,6.00,5.50,5.50,5.25,5.25];
+
+// Show only phase boundary ticks on x-axis
+const phaseBoundaryIndices = [0, 7, 10, 27, 33, 49];
+const phaseBoundaryLabels  = ['Jan \'15', 'Feb \'18', 'Feb \'19', 'May \'22', 'Apr \'23', 'Feb \'26'];
+
+const phaseDefs = [
+  { start: 0,  end: 7,  label: '1', startDate: 'Jan 2015', endDate: 'Jun 2017', color: 'rgba(26,90,44,0.12)',   border: 'rgba(26,90,44,0.25)' },
+  { start: 7,  end: 10, label: '2', startDate: 'Jun 2018', endDate: 'Aug 2018', color: 'rgba(138,26,26,0.10)',  border: 'rgba(138,26,26,0.25)' },
+  { start: 10, end: 27, label: '3', startDate: 'Feb 2019', endDate: 'May 2022', color: 'rgba(184,134,11,0.10)', border: 'rgba(184,134,11,0.30)' },
+  { start: 27, end: 33, label: '4', startDate: 'May 2022', endDate: 'Feb 2023', color: 'rgba(138,26,26,0.10)',  border: 'rgba(138,26,26,0.25)' },
+  { start: 33, end: 50, label: '5', startDate: 'Apr 2023', endDate: 'Present',  color: 'rgba(26,90,44,0.10)',   border: 'rgba(26,90,44,0.20)' },
+];
+
+const phasedCtx = document.getElementById('phasedRepoChart');
+if (phasedCtx) {
+  new Chart(phasedCtx, {
+    type: 'line',
+    data: {
+      labels: phaseLabels,
+      datasets: [{
+        data: phaseVals,
+        borderColor: '#1a1814',
+        borderWidth: 2,
+        pointRadius: 0,
+        tension: 0.2,
+        fill: false
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: '#1a1814', titleColor: '#fff',
+          bodyColor: 'rgba(255,255,255,0.75)', padding: 10, cornerRadius: 2,
+          callbacks: {
+            title: ctx => phaseLabels[ctx[0].dataIndex],
+            label: ctx => `Repo Rate: ${ctx.raw}%`
+          }
+        }
+      },
+      scales: {
+        x: {
+          grid: { color: 'rgba(0,0,0,0.06)', drawOnChartArea: true },
+          ticks: {
+            display: false
+          }
+        },
+        y: {
+          min: 3.5, max: 8.5,
+          grid: { color: 'rgba(0,0,0,0.05)' },
+          ticks: { font: { family: 'DM Mono', size: 10 }, color: '#8a8480', callback: v => v + '%' }
+        }
+      }
+    },
+    plugins: [{
+      id: 'phaseBands',
+      beforeDraw(chart) {
+        const { ctx, chartArea: { left, right, top, bottom }, scales: { x } } = chart;
+        phaseDefs.forEach(ph => {
+          const x0 = ph.start < phaseLabels.length ? x.getPixelForValue(ph.start) : left;
+          const x1 = ph.end < phaseLabels.length ? x.getPixelForValue(ph.end) : right;
+          const midX = (x0 + x1) / 2;
+          ctx.save();
+          // Band fill
+          ctx.fillStyle = ph.color;
+          ctx.fillRect(x0, top, x1 - x0, bottom - top);
+          // Phase boundary dashed line
+          ctx.strokeStyle = ph.border;
+          ctx.lineWidth = 1;
+          ctx.setLineDash([4, 3]);
+          ctx.beginPath(); ctx.moveTo(x0, top); ctx.lineTo(x0, bottom); ctx.stroke();
+          ctx.setLineDash([]);
+          // "Phase N" top label
+          ctx.fillStyle = 'rgba(26,24,20,0.5)';
+          ctx.font = '600 9px DM Sans, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          ctx.fillText(`Phase ${ph.label}`, midX, top + 8);
+          ctx.restore();
+        });
+      }
+    }]
+  });
+}
+</script>
+</body>
+</html>
